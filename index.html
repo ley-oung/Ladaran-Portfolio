@@ -13,17 +13,22 @@
 
     <!--This is the Header-->
 <header>
-    <div class="wrapper">
-         <nav>
-         <ul>
-            <li><a href="#home">HOME</a></li>
-            <li><a href="#index-projects">PROJECTS</a></li>
-            <li><a href="#index-about">ABOUT ME</a></li>
-            <li><a href="#index-contact">CONTACT</a></li>
-        </ul>   
-        </nav>
-    </div>
+  <div class="wrapper">
+    <nav>
+      <ul class="nav-left">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#index-projects">PROJECTS</a></li>
+        <li><a href="#index-about">ABOUT ME</a></li>
+        <li><a href="#index-contact">CONTACT</a></li>
+      </ul>
+      <div class="nav-right">
+        <button id="theme-toggle" class="theme-toggle">🌙 Dark mode</button>
+      </div>
+    </nav>
+  </div>
 </header>
+
+
 
     <!--This is the Main Text-->
 <section id="home" class="hero">
@@ -66,31 +71,36 @@
 
     <!--This is the About Section-->
 <section id="index-about" class="index-about">
-    <div class="index-about-text">
-        <h1>About Me</h1>
-        <p>I am <strong>Aleyah Jean P. Ladaran</strong>, a third-year college student at Caraga State University under the program Bachelor of Science in Computer Science. I am 20 years old, and I currently live in Butuan City.</p><br>
-        <p>Although I am a beginner in coding and programming, I am eager to learn and understand the fundamentals and anything related to my chosen program. As I embark on this journey, I hope to fill a lot in my portfolio and survive until I succeed.</p>
-    </div>
+  <div class="index-about-text">
+      <h1>About Me</h1>
+      <p id="about-text">
+        I am <strong>Aleyah Jean P. Ladaran</strong>, a third-year college student at Caraga State University under the program Bachelor of Science in Computer Science. I am 20 years old, and I currently live in Butuan City.<br>
+        <br>Although I am a beginner in coding and programming, I am eager to learn and understand the fundamentals and anything related to my chosen program. As I embark on this journey, I hope to fill a lot in my portfolio and survive until I succeed.
+      </p>
+      <!-- Button separate, naa lang sa ubos ani nga div -->
+      <button class="edit-btn" id="edit-btn">Edit about me</button>
+  </div>
 
-    <div class="skills-container">
-        <h2>My Skills</h2>
-        <div class="skills-list">
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">C Language</span>
-            <span class="skill">Python</span>
-            <span class="skill">Video Editing</span>
-            <span class="skill">Photo Editing</span>
-        </div>
-    </div>
+  <div class="skills-container">
+      <h2>My Skills</h2>
+      <div class="skills-list">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">C Language</span>
+          <span class="skill">Python</span>
+          <span class="skill">Video Editing</span>
+          <span class="skill">Photo Editing</span>
+      </div>
+  </div>
 </section>
+
 
     <!--This is the Contact Section-->
     <section id="index-contact" class="index-contact">
         <div class="index-contact-text">
             <div class="contact-item">
                 <h3>EMAIL</h3>
-                <a href="aleyahjean.ladaran@carsu.edu.ph">aleyahjean.ladaran@carsu.edu.ph</a>
+                <a href="ladaran.aleyahjean17@gmail.com">ladaran.aleyahjean17@gmail.com</a>
             </div>
         </div>
     </section>
@@ -98,5 +108,35 @@
 <footer class="site-footer">
     <span id="year">2025</span>, Aleyah | Built with HTML & CSS
 </footer>
+
+<!-- JavaScript for interactive buttons-->
+<script>
+const toggleBtn = document.getElementById("theme-toggle");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-theme");
+  toggleBtn.textContent = 
+    document.body.classList.contains("light-theme") ? "🌞 Light mode" : "🌙 Dark mode";
+});
+
+const editBtn = document.getElementById("edit-btn");
+const aboutText = document.getElementById("about-text");
+
+let isEditing = false;
+
+editBtn.addEventListener("click", () => {
+  if (!isEditing) {
+    aboutText.contentEditable = "true";
+    aboutText.focus();
+    editBtn.textContent = "Save changes";
+    editBtn.style.background = "#38b000"; // green para save mode
+  } else {
+    aboutText.contentEditable = "false";
+    editBtn.textContent = "Edit about me";
+    editBtn.style.background = "#0077b6"; // balik sa blue
+  }
+  isEditing = !isEditing;
+});
+</script>
+
 </body>
 </html>
